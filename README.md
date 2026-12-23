@@ -51,16 +51,18 @@ A product can pass every verification and fail validation. Suppose a requirement
 You need a GitHub account and a Claude plan that includes Projects. You do not need to install anything.
 
 1. **Copy this template.** On this page, click **Use this template**, then **Create a new repository**. Name it after your app, for example `my-game`. Choose **Public** if you want a web address for your app later.
-2. **Create a Claude project.** Open [claude.ai/code](https://claude.ai/code), choose **Projects**, then create a new project. Add your new repository to it. If Claude asks for access to GitHub, allow it for this one repository.
-3. **Send the bootstrap command.** Copy this line and paste it as your first message. Claude sets up the rest:
+2. **Create a Claude project.** Open [claude.ai/code](https://claude.ai/code), choose **Projects**, then create a new project.
+3. **Send the bootstrap command.** Copy this line and paste it as your first message. Replace the link with the link to **your** repository from step 1, not the link to this template:
 
    ```
-   Start the mini loop: read CLAUDE.md in my repository and follow it.
+   Add https://github.com/YOUR-NAME/my-game to this project, then start the mini loop: read CLAUDE.md in it and follow it.
    ```
+
+   If Claude asks to add the repository, allow it. If it says it has no access, open [your GitHub app installations](https://github.com/settings/installations), choose **Configure** next to Claude, and add your repository there.
 
 Claude answers: **What do you want to build?**
 
-No **Projects** in your menu? Start a normal session at claude.ai/code on your repository, and paste the same command.
+No **Projects** in your menu? Start a normal session at claude.ai/code on your repository, and paste: `Start the mini loop: read CLAUDE.md and follow it.`
 
 ## How you steer
 
