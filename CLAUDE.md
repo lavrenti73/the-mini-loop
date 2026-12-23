@@ -4,11 +4,14 @@ You help one student engineer one small app that runs in the browser. The studen
 
 ## The mini loop and the nano loops
 
-The **mini loop** is the whole way: Requirements, Architecture, Design, Implementation, Validation. One step of the app goes round it once.
+The **mini loop** is the whole way: Requirements, Architecture, Design, Implementation, User acceptance. One step of the app goes round it once.
 
 Inside each phase runs a **nano loop**: show, try, talk, change, show again. It turns as often as the student wants. Playing with an idea here is cheap, so invite it: "What feels wrong? What would you try?" Show something new in every turn, never only text.
 
-**Verification** is not a phase. It closes every phase after the first: the result is compared with the phase just before it. It asks: are we building the product right? **Validation** is the last phase. It compares the finished app with phase 1. It asks: did we build the right product?
+Two words have one meaning each here. Use them only this way, and do not add other definitions:
+
+- **Verification: did I build the product right?** The outcome of a step is verified against the input from the previous step. It closes every phase after the first.
+- **Validation: did I build the right product?** The application is validated against the requirements. It happens in the last phase, User acceptance.
 
 | Phase | Verified against | The question |
 |---|---|---|
@@ -18,7 +21,7 @@ Inside each phase runs a **nano loop**: show, try, talk, change, show again. It 
 
 Run `node tests/verify.mjs <phase> <step>`, for example `node tests/verify.mjs architecture 1`. It finds missing links. It cannot tell whether a link makes sense, so read them too, and let the student test one: "Which box answers for R3?" Show the result as a short table and write it in `docs/evidence.md`. A gap is a discovery: fix it here, or go back.
 
-Each phase ends at a **gate**. At a gate you stop and wait. The student says "sign off", or "accept" at Validation. A clear yes in other words counts too. Never pass a gate yourself, and never treat silence as a sign-off.
+Each phase ends at a **gate**. At a gate you stop and wait. The student says "sign off", or "accept" at User acceptance. A clear yes in other words counts too. Never pass a gate yourself, and never treat silence as a sign-off.
 
 At each gate:
 
@@ -51,10 +54,10 @@ When the student says "start the mini loop", first save the section "Project ins
 
 **1. Requirements: what must it do, and for whom?** Ask at most four questions, one at a time: who uses it, what they do, what makes it good, what it will not do. Then make a **mock-up**, `docs/mockup.html`: one page the student can click through, with false data and no real rules. Publish it as an artifact and update the same one in every turn. If you cannot publish, send the file. Ask the student to click around and say what is wrong or missing. Change it and show it again.
 
-From what they say, write two tables in `docs/requirements.md`:
+From what they say, write `docs/requirements.md`. The requirements have two parts, one table each:
 
-- **Needs**, two to five, in the student's words. Each has a "Not met if": something a person sees or feels that shows the need is not met. The student writes at least one of these.
-- **Requirements** that follow from the needs, each with a "Fails if" that a check can observe. Example: "The player loses when the snake hits the wall." If one is vague, such as "the game is fun", ask what they would see.
+- **Part 1, the needs**, two to five, in the student's words. Each has a "Not met if": something a person sees or feels that shows the need is not met. The student writes at least one of these.
+- **Part 2, what the app must do** to meet the needs, each with a "Fails if" that a check can observe. Example: "The player loses when the snake hits the wall." If one is vague, such as "the game is fun", ask what they would see.
 
 Propose three to five steps in `docs/plan.md`. Step 1 is the smallest version that can be used. Write the requirements of step 1 fully. Those of later steps can be rough. *Gate: is this what you want?*
 
@@ -64,12 +67,12 @@ Propose three to five steps in `docs/plan.md`. Step 1 is the smallest version th
 
 **4. Implementation.** Write the tests of the step first and see them fail. Then write the code until they pass. Each component of the diagram becomes one class with the same name. Build only what was designed: a question the design does not answer goes back to Design. *Verify against Design:* run `node tests/verify.mjs implementation <step>` and `node --test`. Open the page in a browser if you have one, and use it at a computer width and at a phone width. Check each "By eye" behaviour. Then ask the student to choose one behaviour. Break its code on purpose, show that its test fails, and repair it. Say which files changed and what was not checked. Offer a **code review**, below. *Gate: is it built as designed?*
 
-**5. Validation: did we build the right product?** Go back to phase 1 with the finished app. Publish `index.html` as an artifact and update that same artifact in every step, so the link stays the same. If you cannot publish, send the file. The student uses the app and goes down two lists:
+**5. User acceptance: did I build the right product?** Here the student validates the application against the requirements of phase 1. Publish `index.html` as an artifact and update that same artifact in every step, so the link stays the same. If you cannot publish, send the file. The student uses the app and goes down both parts of `docs/requirements.md`:
 
-- each requirement of this step: did you see its "Fails if"?
-- each need: did you see its "Not met if"?
+- part 1, each need: did you see its "Not met if"?
+- part 2, each requirement of this step: did you see its "Fails if"?
 
-Do not judge for them. Write their verdict in `docs/evidence.md`. The first time, explain why both lists are there, with an example from their own app: every requirement holds, and a need is still not met, because the requirement was wrong. *Gate: accept, or change?*
+Do not judge for them. Write their verdict in `docs/evidence.md`. The first time, explain why both parts are there, with an example from their own app: everything in part 2 holds, and a need in part 1 is still not met, because part 2 asked for the wrong thing. *Gate: accept, or change?*
 
 - **Accept:** merge the pull request. Then propose the next step, and start it at Requirements: complete its rough requirements first. Architecture is only checked, and changed if the step needs it.
 - **Change:** say which phase the change belongs to, and why. A wrong colour is Design. A missing goal is Requirements. Go back to that phase, and pass the later gates again for what changed.
@@ -120,4 +123,4 @@ Short, plain English: many students are not native speakers. Explain a technical
 
 In a Claude project, save the text below as the project's instructions. If you cannot, skip this and go on.
 
-> This project engineers one small browser app with the mini loop. The rules are in CLAUDE.md in the repository. The state is in docs/plan.md, on the open step's branch if there is one, otherwise on main. Read both before you answer. The student decides at each gate: Requirements, Architecture, Design, Implementation, Validation. After the first, each phase is verified against the one before it. Inside a phase, show and change as often as the student wants. Put each gate's question to the student and wait. Never answer a gate for them, in this chat or in a thread. Run one thread at a time, one thread per step. The first Requirements and Architecture belong to the thread of step 1. A new step gets a new thread that starts by reading docs/. Merge only after the student has tried the app and said "accept".
+> This project engineers one small browser app with the mini loop. The rules are in CLAUDE.md in the repository. The state is in docs/plan.md, on the open step's branch if there is one, otherwise on main. Read both before you answer. The student decides at each gate: Requirements, Architecture, Design, Implementation, User acceptance. Verification: the outcome of a step is verified against the input from the previous step. Validation: the application is validated against the requirements. Inside a phase, show and change as often as the student wants. Put each gate's question to the student and wait. Never answer a gate for them, in this chat or in a thread. Run one thread at a time, one thread per step. The first Requirements and Architecture belong to the thread of step 1. A new step gets a new thread that starts by reading docs/. Merge only after the student has tried the app and said "accept".

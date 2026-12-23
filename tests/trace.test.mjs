@@ -7,7 +7,7 @@ import { phases, steps, needs, requirements, behaviours, testNames } from "./ver
 const order = Object.keys(phases);
 
 function passedPhases(state) {
-  if (/validation|accepted/.test(state)) return order;
+  if (/user acceptance|accepted/.test(state)) return order;
   const now = order.findIndex((phase) => state.includes(phase));
   return now < 0 ? [] : order.slice(0, now);
 }

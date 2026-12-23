@@ -1,4 +1,4 @@
-// Verification: compares each phase with the phase just before it.
+// Verification: the outcome of a step against the input from the previous step.
 // Run: node tests/verify.mjs architecture 1   (the phase, then the number of the step)
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";

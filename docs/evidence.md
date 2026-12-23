@@ -1,19 +1,19 @@
 # Evidence
 
-## Verification: are we building the product right?
+## Verification: did I build the product right?
 
-One row at the end of each phase. The result is compared with the phase just before it.
+The outcome of a step is verified against the input from the previous step. One row at the end of each phase.
 
-| Step | Phase | Compared with | What is covered | Gaps found, and what we did |
+| Step | Phase | Verified against | What is covered | Gaps found, and what we did |
 |---|---|---|---|---|
 
 **Broken on purpose:** which behaviour you chose, and whether its test noticed.
 
 **Not checked:**
 
-## Validation: did we build the right product?
+## Validation: did I build the right product?
 
-Phase 5. The finished app compared with phase 1. Only you can fill this in, by using the app.
+The application is validated against the requirements, in phase 5, user acceptance. Only you can fill this in, by using the app.
 
-| Step | Requirement or need | Did you see its "Fails if" or "Not met if"? | Your verdict |
+| Step | Need (N) or requirement (R) | Did you see its "Fails if" or "Not met if"? | Your verdict |
 |---|---|---|---|
