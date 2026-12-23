@@ -37,6 +37,8 @@ flowchart LR
 
 **The nano loops** are inside each phase. You look, try, change your mind and look again, as often as you want. Changing a mock-up takes a minute. Changing a finished app takes longer. When you are happy with the phase, you sign it off.
 
+**Play before you build.** If your app is a game, you play its rules in phase 1, with paper, cards or an ugly test page. A mock-up shows how a game looks, not whether it is fun.
+
 **You can go back.** You can return to any earlier phase. Often the architecture shows that a requirement is missing. That is a discovery, not a mistake. You change the requirement, and then check what it touches in the later phases.
 
 **Verification and validation are different.** Each word has one meaning here:
@@ -44,7 +46,7 @@ flowchart LR
 - **Verification: did I build the product right?** The outcome of a step is verified against the input from the previous step. Three components in the design means three classes in the code.
 - **Validation: did I build the right product?** The application is validated against the requirements. You do this in user acceptance, by using the app.
 
-A product can pass every verification and fail validation. Your requirements have two parts: your needs, such as "I can win against my little brother", and what the app must do, such as "the ball crosses the screen in one second". The architecture covers the one second, the design describes it, and the code does it. Then you play, and the ball is too fast for both of you. Every step was built right, and the app still does not meet your requirements, because the need is not met. Only a person who uses the app can find that.
+A product can pass every verification and fail validation. Your requirements have two parts: your needs, such as "I can win against my little brother", and what the app must do, such as "the ball crosses the screen in one second". The architecture covers the one second, the design describes it, and the code does it. Then you play, and the ball is too fast for both of you. Every step was built right, and the app still does not meet your requirements, because the need is not met. Only a person who uses the app can find that. This is why you write every "not met if" yourself, and why you accept only after you said what you saw for each need.
 
 ## Start (about 10 minutes, once)
 
@@ -70,15 +72,19 @@ Normal sentences work too. These are shortcuts.
 
 | You say | What happens |
 |---|---|
-| `sign off` | This phase is done. Claude records your decision and starts the next phase. |
+| `sign off` | This phase is done. Claude records your decision and your reason, and starts the next phase. |
 | `change ...` | One more nano loop: Claude changes what it showed, and shows it again. |
 | `why ...` | Claude gives its reasons and the options it did not choose. Nothing changes. |
 | `back to ...` | You return to an earlier phase. Example: `back to requirements: we forgot who starts` |
 | `break it` | Claude breaks the code on purpose, to show that a check notices. Then it repairs the code. |
-| `accept` | After you tried the app: it meets your requirements, and the step is saved. |
+| `accept` | After you tried the app and said what you saw for each need: it meets your requirements, and the step is saved. |
 | `undo` | The last saved step is taken out. |
 | `idea ...` | The idea goes on the list for later. |
 | `status` | You see the phase, the steps and what waits for you. |
+
+**Your idea comes first.** Before Claude shows options, it asks what you would do. A rough idea is enough, and "I don't know yet" is a fair answer. Then compare your idea with the options. Claude's recommendation comes last, and you may refuse it.
+
+**A yes is not enough.** At each gate Claude asks one question that you cannot answer with yes, for example "What goes wrong without this box?" Your answer is recorded as your reason. Later you will want to know why you decided something, not only what.
 
 Before you say `sign off`, ask yourself: could I explain this choice to another student? If not, say `why`.
 
@@ -104,7 +110,7 @@ The mini loop is small on purpose. Professional teams add more. You can try some
 | `docs/architecture.md` | Phase 2: the component diagram |
 | `docs/design.md` | Phase 3: the behaviour of each component, the screen and the numbers |
 | `docs/evidence.md` | The verification of each phase, and the validation of the app |
-| `docs/decisions.md` | Every decision, who proposed it, and your reason |
+| `docs/decisions.md` | Every decision, who made it, and your reason |
 | `tests/` | The checks. Each one names the behaviour it checks |
 | `CLAUDE.md` | The rules Claude follows. You can read them, and you can change them |
 

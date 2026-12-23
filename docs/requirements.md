@@ -10,7 +10,7 @@ Phase 1. What must the app do, and for whom? The requirements have two parts. In
 
 ## Part 1: your needs
 
-What you want, in your own words.
+What you want, in your own words. You write every "Not met if" yourself: something you would see or feel.
 
 | ID | Need | Not met if |
 |---|---|---|

@@ -36,6 +36,33 @@ export const testNames = readdirSync(new URL(".", import.meta.url))
   .filter((name) => name.endsWith(".test.mjs"))
   .flatMap((name) => [...read(name).matchAll(/^\s*test\(\s*["'`](D\d+):/gm)].map((m) => m[1]));
 
+// What the student said at the gates, from docs/decisions.md.
+export const decisions = rows(read("../docs/decisions.md"), /^(requirements|architecture|design|implementation|user acceptance)\b/i)
+  .map(([gate, decision = "", , , reason = ""]) =>
+    ({ gate, phase: gate.toLowerCase().match(/^(user acceptance|\w+)/)[1], step: gate.match(/step\s*(\d+)/i)?.[1], decision, reason }));
+
+// What the student saw in user acceptance, from docs/evidence.md.
+export const observations = rows(read("../docs/evidence.md"), /^(step\s*)?\d+$/i)
+  .map(([step, id = "", playedBy = "", device = "", saw = "", verdict = ""]) =>
+    ({ step: step.replace(/\D/g, ""), id, playedBy, device, saw, verdict }))
+  .filter(({ id }) => /^N\d+$/.test(id));
+
+// Is the gate recorded, with a reason? The architecture gate is only needed again when the architecture changes.
+export function gateGaps(phase, step) {
+  const mine = decisions.filter((d) => d.phase === phase && d.step === String(step));
+  if (mine.length === 0) return phase === "architecture" && Number(step) > 1 ? [] : [`No decision recorded for "${phase}, step ${step}"`];
+  return mine.filter((d) => !d.reason).map((d) => `"${d.gate}" has no reason: ${d.decision}`);
+}
+
+// Did the student say what they saw, for every need? Only the student can judge it. This checks that the record is complete.
+export function acceptanceGaps(step) {
+  return needs.flatMap(({ id }) => {
+    const mine = observations.filter((o) => o.id === id && o.step === String(step));
+    if (mine.length === 0) return [`${id} has no observation in step ${step}`];
+    return mine.filter((o) => !o.saw || !o.playedBy || !o.device || !o.verdict).map(() => `${id}, step ${step}: say who played, on which device, what they saw, and the verdict`);
+  });
+}
+
 const ofStep = (step) => requirements.filter((r) => r.step === String(step));
 
 export const phases = {
@@ -106,5 +133,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const all = [...new Set([...phases.requirements(step), ...phases[phase](step)])];
   console.log(all.length ? `${phase}, step ${step}: ${all.length} gap(s)\n- ${all.join("\n- ")}` : `${phase}, step ${step}: no gap found`);
+  const silent = decisions.filter((d) => /^none given/i.test(d.reason)).length;
+  if (silent) console.log(`Note: ${silent} of ${decisions.length} decisions have no reason from the student`);
   process.exitCode = all.length ? 1 : 0;
 }

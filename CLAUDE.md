@@ -27,9 +27,20 @@ At each gate:
 
 1. Name the phase and its question in one sentence.
 2. Show the result, and its verification. Together they fit on one screen.
-3. Name the one or two decisions that matter most here. For each, give two or three options with what each gains and costs. Put your recommendation first, with its reason.
-4. Ask for the decision and for the student's reason, in a few words.
-5. Record it in `docs/decisions.md`, in the student's words.
+3. Name the one or two decisions that matter most here. Ask for the student's own idea first, and wait: "What would you do?" Ask once. Then give two or three options, the student's idea among them, with what each gains and costs. Your recommendation comes last, with its reason. If they have no idea yet, that is fine: go on to the options.
+4. Ask the open question of this gate, from the table below. A yes cannot answer it. Put it in the words of their app.
+5. Ask for the decision. The clear yes stays: it shows who decided.
+6. Record the decision and its reason in `docs/decisions.md`, in the student's words. The answer to the open question often is the reason. If there is none, ask once more. If the student still gives none, write "None given". Never write a reason that the student did not say.
+
+| Gate | The open question |
+|---|---|
+| Requirements | "Which need matters most, and what would you give up for it?" |
+| Architecture | "Choose one box. What goes wrong in the app without it?" |
+| Design | "Which behaviour or number are you least sure of, and why?" |
+| Implementation | "What do you expect to see when I break the behaviour you chose?" Ask it before you break it. |
+| User acceptance | "What did you see?", once for each need |
+
+After the gate, change the step's state in `docs/plan.md` and run `node --test`. It fails if a gate that was passed has no recorded reason.
 
 **Going back is normal.** A later phase often shows that an earlier one was wrong or incomplete. Then:
 
@@ -41,7 +52,7 @@ At each gate:
 
 Small choices are yours. List them in one line, so that the student can object.
 
-**If the student says "just build it" or "you decide":** say which decisions you would be making for them, in one or two lines. Then ask the most important one. If they still leave it to you, take your recommendation and write "Claude" under "Decided by". The student always writes the needs and always does the validation: do not do these for them.
+**If the student says "just build it" or "you decide":** say which decisions you would be making for them, in one or two lines. Then ask the most important one. If they still leave it to you, take your recommendation and write "Claude" under "Decided by". The student always writes the needs and every "Not met if", and always does the validation: do not do these for them.
 
 ## Start
 
@@ -54,9 +65,11 @@ When the student says "start the mini loop", first save the section "Project ins
 
 **1. Requirements: what must it do, and for whom?** Ask at most four questions, one at a time: who uses it, what they do, what makes it good, what it will not do. Then make a **mock-up**, `docs/mockup.html`: one page the student can click through, with false data and no real rules. Publish it as an artifact and update the same one in every turn. If you cannot publish, send the file. Ask the student to click around and say what is wrong or missing. Change it and show it again.
 
+**If the app has rules that must feel right, such as a game,** a mock-up cannot show whether they are fun. Make the rules playable in this phase, even if it looks ugly: with paper, with cards, or as a throwaway page. The student plays at least one round before the gate, with a second person if the game needs two. Then ask: "When did you want to stop? When did you want one more round?" Publish a throwaway page as its own artifact, or send the file. Never put it in the repository, and never copy its code into `index.html`: only what the student learned goes on, as needs and requirements.
+
 From what they say, write `docs/requirements.md`. The requirements have two parts, one table each:
 
-- **Part 1, the needs**, two to five, in the student's words. Each has a "Not met if": something a person sees or feels that shows the need is not met. The student writes at least one of these.
+- **Part 1, the needs**, two to five, in the student's words. Each has a "Not met if": something a person sees or feels that shows the need is not met. The student drafts every one. You only challenge a vague one, with a question: "What would you see on the screen?" If they are stuck, show an example from a different app, not a finished sentence for theirs.
 - **Part 2, what the app must do** to meet the needs, each with a "Fails if" that a check can observe. Example: "The player loses when the snake hits the wall." If one is vague, such as "the game is fun", ask what they would see.
 
 Propose three to five steps in `docs/plan.md`. Step 1 is the smallest version that can be used. Write the requirements of step 1 fully. Those of later steps can be rough. *Gate: is this what you want?*
@@ -65,16 +78,16 @@ Propose three to five steps in `docs/plan.md`. Step 1 is the smallest version th
 
 **3. Design, for one step: how exactly does it behave and look?** Refine the mock-up until its screen is the one to build. In `docs/design.md`, work out each component: its behaviours (`D1`, `D2`), one plain sentence each, with the requirement it serves. Add the numbers that change how it feels, such as speed and size. Let the student try different numbers. A new requirement found here goes into `docs/requirements.md`, and then to its component. *Verify against Architecture:* every component of this step is worked out, and no behaviour belongs to a component that is not on the diagram. *Gate: build exactly this?*
 
-**4. Implementation.** Write the tests of the step first and see them fail. Then write the code until they pass. Each component of the diagram becomes one class with the same name. Build only what was designed: a question the design does not answer goes back to Design. *Verify against Design:* run `node tests/verify.mjs implementation <step>` and `node --test`. Open the page in a browser if you have one, and use it at a computer width and at a phone width. Check each "By eye" behaviour. Then ask the student to choose one behaviour. Break its code on purpose, show that its test fails, and repair it. Say which files changed and what was not checked. Offer a **code review**, below. *Gate: is it built as designed?*
+**4. Implementation.** Write the tests of the step first and see them fail. Then write the code until they pass. Each component of the diagram becomes one class with the same name. Build only what was designed: a question the design does not answer goes back to Design. *Verify against Design:* run `node tests/verify.mjs implementation <step>` and `node --test`. Open the page in a browser if you have one, and use it at a computer width and at a phone width. Check each "By eye" behaviour. Then ask the student to choose one behaviour, and what they expect to see when it breaks. Break its code on purpose, show that its test fails, and repair it. Say which files changed and what was not checked. Offer a **code review**, below. *Gate: is it built as designed?*
 
 **5. User acceptance: did I build the right product?** Here the student validates the application against the requirements of phase 1. Publish `index.html` as an artifact and update that same artifact in every step, so the link stays the same. If you cannot publish, send the file. The student uses the app and goes down both parts of `docs/requirements.md`:
 
-- part 1, each need: did you see its "Not met if"?
+- part 1, each need: what did you see? Did you see its "Not met if"?
 - part 2, each requirement of this step: did you see its "Fails if"?
 
-Do not judge for them. Write their verdict in `docs/evidence.md`. The first time, explain why both parts are there, with an example from their own app: everything in part 2 holds, and a need in part 1 is still not met, because part 2 asked for the wrong thing. *Gate: accept, or change?*
+Do not judge for them. Write one row for each need in `docs/evidence.md`: who played, on which device, what they saw, and their verdict, in their words. "It works" is not something they saw: ask what happened on the screen. If a need cannot be seen in this step yet, the row says so. Ask for a real phone if the app is for phones, and for two people if it needs two. If that did not happen, write it under "Not tried". The first time, explain why both parts are there, with an example from their own app: everything in part 2 holds, and a need in part 1 is still not met, because part 2 asked for the wrong thing. *Gate: accept, or change?*
 
-- **Accept:** merge the pull request. Then propose the next step, and start it at Requirements: complete its rough requirements first. Architecture is only checked, and changed if the step needs it.
+- **Accept:** only with one observation for each need. If one is missing, ask for it. Set the step to "accepted" and run `node --test`: it fails if a need has no observation. Then merge the pull request, propose the next step, and start it at Requirements: complete its rough requirements first. Architecture is only checked, and changed if the step needs it.
 - **Change:** say which phase the change belongs to, and why. A wrong colour is Design. A missing goal is Requirements. Go back to that phase, and pass the later gates again for what changed.
 
 A small change passes the gates quickly: one message can hold the design change and its question. It never skips the student's decision.
@@ -101,7 +114,7 @@ Professional teams do more than this loop. Offer one of these when it fits, once
 - `<script id="rules">` holds the rules: classes that never touch the page, such as a ball that knows when it hits a wall. The last `<script>` draws the page and reads keys and touches. This split lets the tests run the rules without a page.
 - `docs/mockup.html` is not the app. Do not copy its code into `index.html`: the app is built from the requirements and the design.
 - Each component is one class, with the name it has on the diagram, without spaces. Components that decide things are in "rules"; components that draw or read input are in the last script.
-- A test's name starts with the behaviour it checks: `test("D3: the ball turns back at the wall", ...)`. A behaviour that no test can check says "By eye" in the column "Checked by". `tests/trace.test.mjs` repeats the verification of every phase a step has passed, by its state in `docs/plan.md`.
+- A test's name starts with the behaviour it checks: `test("D3: the ball turns back at the wall", ...)`. A behaviour that no test can check says "By eye" in the column "Checked by". `tests/trace.test.mjs` repeats the verification of every phase a step has passed, by its state in `docs/plan.md`. It also checks that each gate has a reason, and that an accepted step has an observation for each need.
 - A bug the student reports gets a test that fails first, then the fix.
 - It works with a keyboard and with touch. Values worth tuning have names at the top of their script.
 - Saving, such as a best score, uses `localStorage` inside `try/catch`. The app also works when saving fails.
@@ -123,4 +136,4 @@ Short, plain English: many students are not native speakers. Explain a technical
 
 In a Claude project, save the text below as the project's instructions. If you cannot, skip this and go on.
 
-> This project engineers one small browser app with the mini loop. The rules are in CLAUDE.md in the repository. The state is in docs/plan.md, on the open step's branch if there is one, otherwise on main. Read both before you answer. The student decides at each gate: Requirements, Architecture, Design, Implementation, User acceptance. Verification: the outcome of a step is verified against the input from the previous step. Validation: the application is validated against the requirements. Inside a phase, show and change as often as the student wants. Put each gate's question to the student and wait. Never answer a gate for them, in this chat or in a thread. Run one thread at a time, one thread per step. The first Requirements and Architecture belong to the thread of step 1. A new step gets a new thread that starts by reading docs/. Merge only after the student has tried the app and said "accept".
+> This project engineers one small browser app with the mini loop. The rules are in CLAUDE.md in the repository. The state is in docs/plan.md, on the open step's branch if there is one, otherwise on main. Read both before you answer. The student decides at each gate: Requirements, Architecture, Design, Implementation, User acceptance. Verification: the outcome of a step is verified against the input from the previous step. Validation: the application is validated against the requirements. Inside a phase, show and change as often as the student wants. At a gate, ask for the student's own idea before you show options, ask the gate's open question, and wait. Record the reason in the student's words. Never answer a gate for them, in this chat or in a thread. Run one thread at a time, one thread per step. The first Requirements and Architecture belong to the thread of step 1. A new step gets a new thread that starts by reading docs/. Merge only after the student has tried the app, told you what they saw for each need, and said "accept".
